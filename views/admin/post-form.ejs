@@ -1,0 +1,69 @@
+<%- include('partials/shell-start', { wide: true }) %>
+<header class="desk-head">
+  <h1><%= post.id ? '编辑文章' : '新文章' %></h1>
+  <div class="desk-actions">
+    <a class="btn btn-ghost" href="/admin/posts">返回列表</a>
+    <% if (post.id) { %>
+      <form method="post" action="/admin/posts/<%= post.id %>/delete" data-confirm="确定删除这篇文章？相关评论也会一起删除。">
+        <button type="submit" class="btn btn-ghost btn-danger">删除</button>
+      </form>
+    <% } %>
+    <button type="submit" class="btn" form="post-form">保存</button>
+  </div>
+</header>
+<form id="post-form" class="stack" method="post" action="<%= action %>">
+  <input class="title-input" name="title" value="<%= post.title %>" placeholder="标题" aria-label="标题" required>
+  <div class="meta-grid">
+    <label class="field">
+      <span>Slug</span>
+      <input name="slug" value="<%= post.slug || '' %>" placeholder="留空则按标题生成">
+    </label>
+    <label class="field">
+      <span>分类</span>
+      <select name="category_id">
+        <option value="" <%= post.category_id ? '' : 'selected' %>>无</option>
+        <% categories.forEach(function (cat) { %>
+          <option value="<%= cat.id %>" <%= post.category_id != null && String(post.category_id) === String(cat.id) ? 'selected' : '' %>><%= cat.name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label class="field">
+      <span>封面地址</span>
+      <input name="cover_url" value="<%= post.cover_url || '' %>" placeholder="https://">
+    </label>
+    <div class="field">
+      <span id="status-label">状态</span>
+      <div class="segmented" role="radiogroup" aria-labelledby="status-label">
+        <label>
+          <input type="radio" name="status" value="draft" <%= post.status !== 'published' ? 'checked' : '' %>>
+          <span>草稿</span>
+        </label>
+        <label>
+          <input type="radio" name="status" value="published" <%= post.status === 'published' ? 'checked' : '' %>>
+          <span>发布</span>
+        </label>
+      </div>
+    </div>
+  </div>
+  <label class="field">
+    <span>摘要</span>
+    <textarea name="excerpt" rows="2" placeholder="显示在文章列表和文章标题下面"><%= post.excerpt || '' %></textarea>
+  </label>
+  <div class="editor" data-view="write">
+    <div class="editor-tabs">
+      <button type="button" data-view-tab="write" class="is-on">撰写</button>
+      <button type="button" data-view-tab="preview">预览</button>
+    </div>
+    <div class="editor-panes">
+      <div class="pane pane-write">
+        <div class="pane-label">MARKDOWN</div>
+        <textarea name="content" id="content" aria-label="正文，Markdown 格式" placeholder="用 Markdown 写正文，正文里的标题从 ## 开始" required><%= post.content || '' %></textarea>
+      </div>
+      <div class="pane pane-preview">
+        <div class="pane-label">预览</div>
+        <div id="preview" class="prose" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</form>
+<%- include('partials/shell-end') %>

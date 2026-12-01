@@ -1,0 +1,59 @@
+<%- include('partials/shell-start') %>
+<header class="desk-head">
+  <h1>评论</h1>
+</header>
+<nav class="filters" aria-label="评论状态">
+  <a class="chip <%= status === '' ? 'is-on' : '' %>" href="/admin/comments">全部</a>
+  <a class="chip <%= status === 'pending' ? 'is-on' : '' %>" href="/admin/comments?status=pending">待审</a>
+  <a class="chip <%= status === 'approved' ? 'is-on' : '' %>" href="/admin/comments?status=approved">已通过</a>
+  <a class="chip <%= status === 'spam' ? 'is-on' : '' %>" href="/admin/comments?status=spam">垃圾</a>
+</nav>
+<% if (!comments.length) { %>
+  <section class="empty">
+    <p>没有符合条件的评论。</p>
+  </section>
+<% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>评论</th>
+          <th>文章</th>
+          <th>状态</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% comments.forEach(function (comment) { %>
+          <tr>
+            <td>
+              <strong><%= comment.author_name %></strong>
+              <span class="muted small"> · <%= formatDateTime(comment.created_at) %></span>
+              <% if (comment.author_email) { %><div class="muted small"><%= comment.author_email %></div><% } %>
+              <p><%= comment.content %></p>
+            </td>
+            <td><%= comment.post_title %></td>
+            <td><span class="badge <%= statusBadge(comment.status) %>"><%= statusLabel(comment.status) %></span></td>
+            <td class="col-actions">
+              <div class="actions">
+                <% [['approved', '通过'], ['pending', '待审'], ['spam', '垃圾']].forEach(function (next) { %>
+                  <% if (next[0] !== comment.status) { %>
+                    <form method="post" action="/admin/comments/<%= comment.id %>/status">
+                      <input type="hidden" name="status" value="<%= next[0] %>">
+                      <button type="submit" class="btn btn-ghost btn-sm"><%= next[1] %></button>
+                    </form>
+                  <% } %>
+                <% }) %>
+                <form method="post" action="/admin/comments/<%= comment.id %>/delete" data-confirm="确定删除这条评论？">
+                  <button type="submit" class="btn btn-ghost btn-sm btn-danger">删除</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('../partials/pagination') %>
+<%- include('partials/shell-end') %>

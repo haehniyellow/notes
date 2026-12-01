@@ -1,0 +1,15 @@
+<article class="post-card">
+  <div class="post-card-body">
+    <h2><a href="/posts/<%= encodeURIComponent(post.slug) %>"><%= post.title %></a></h2>
+    <% if (post.excerpt) { %><p class="post-card-excerpt"><%= post.excerpt %></p><% } %>
+    <p class="post-meta">
+      <time datetime="<%= formatDate(post.published_at || post.created_at) %>"><%= formatDate(post.published_at || post.created_at) %></time>
+      <span><%= post.reading_minutes %> 分钟读完</span>
+      <% if (post.category_name) { %><span><%= post.category_name %></span><% } %>
+      <% if (post.comment_count > 0) { %><span><%= post.comment_count %> 条评论</span><% } %>
+    </p>
+  </div>
+  <% if (post.cover_url) { %>
+    <img class="post-card-thumb" src="<%= post.cover_url %>" alt="" loading="lazy">
+  <% } %>
+</article>

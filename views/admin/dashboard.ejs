@@ -1,0 +1,66 @@
+<%- include('partials/shell-start') %>
+<header class="desk-head">
+  <div>
+    <h1>概览</h1>
+    <p>你好，<%= currentUser.displayName %>。</p>
+  </div>
+  <a class="btn" href="/admin/posts/new">写一篇</a>
+</header>
+<section class="stats">
+  <article class="stat">
+    <b><%= stats.published %></b>
+    <span>已发布</span>
+  </article>
+  <article class="stat">
+    <b><%= stats.draft %></b>
+    <span>草稿</span>
+  </article>
+  <article class="stat">
+    <b><%= stats.pending %></b>
+    <span>待审评论</span>
+  </article>
+  <article class="stat">
+    <b><%= stats.comments %></b>
+    <span>全部评论</span>
+  </article>
+</section>
+<div class="split">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>最近文章</h2>
+      <a href="/admin/posts">全部文章</a>
+    </div>
+    <% if (!recentPosts.length) { %>
+      <p class="muted">还没有文章。</p>
+    <% } else { %>
+      <ul class="plain">
+        <% recentPosts.forEach(function (post) { %>
+          <li class="plain-row">
+            <a href="/admin/posts/<%= post.id %>/edit"><%= post.title %></a>
+            <span class="badge <%= statusBadge(post.status) %>"><%= statusLabel(post.status) %></span>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>待审评论</h2>
+      <a href="/admin/comments?status=pending">去审核</a>
+    </div>
+    <% if (!pendingComments.length) { %>
+      <p class="muted">没有待审评论。</p>
+    <% } else { %>
+      <ul class="plain">
+        <% pendingComments.forEach(function (comment) { %>
+          <li>
+            <strong><%= comment.author_name %></strong>
+            <span class="muted small">· <%= comment.post_title %></span>
+            <p><%= comment.content %></p>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+</div>
+<%- include('partials/shell-end') %>

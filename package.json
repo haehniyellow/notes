@@ -1,0 +1,27 @@
+{
+  "name": "wantong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "万通筋骨贴：用 Node.js、Express 与 SQLite 写成的个人博客",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/seed.js",
+    "passwd": "node src/passwd.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.5.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "marked": "^15.0.12",
+    "morgan": "^1.10.0",
+    "sanitize-html": "^2.17.0"
+  }
+}

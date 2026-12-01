@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="wrap">
+  <header class="intro">
+    <h1>归档</h1>
+    <p>共 <%= total %> 篇</p>
+  </header>
+  <%- include('../partials/filters') %>
+  <% if (!groups.length) { %>
+    <section class="empty">
+      <h2>这贴还没开封</h2>
+      <p>还没有已发布的文章。</p>
+    </section>
+  <% } %>
+  <% groups.forEach(function (group) { %>
+    <section class="month">
+      <h2><%= formatMonth(group.month) %></h2>
+      <ul class="archive-list">
+        <% group.posts.forEach(function (post) { %>
+          <li>
+            <time datetime="<%= formatDate(post.published_at || post.created_at) %>"><%= formatDate(post.published_at || post.created_at).slice(5) %></time>
+            <a href="/posts/<%= encodeURIComponent(post.slug) %>"><%= post.title %></a>
+            <% if (post.category_name) { %><span class="archive-cat"><%= post.category_name %></span><% } %>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  <% }) %>
+</main>
+<%- include('../partials/footer') %>
+</body>
+</html>
