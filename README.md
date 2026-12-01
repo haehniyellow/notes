@@ -1,39 +1,37 @@
 # 万通筋骨贴
 
-一份服务端渲染的个人博客：读者不用登录，作者在后台写文章、审评论、改站名。
+一份用 Markdown 写成的个人笔记。页面在构建时生成，推送到 GitHub 后由 Vercel 发布。没有后台，也没有评论。
 
-技术栈：Node.js、Express、SQLite、EJS。数据在 `data/blog.db`，没有单独的数据库进程。
+## 本地预览
 
-## 启动
-
-需要 Node.js 18 或更高版本。当前环境是 Node 24，`better-sqlite3` 用 13.x。
+需要 Node.js 18 或更高版本。
 
 ```powershell
 npm install
-copy .env.example .env
-npm start
+npm run dev
 ```
 
-服务起来后会用系统默认浏览器打开首页。开发时可以用 `npm run dev`，文件改动后会自动重启。`npm run seed` 只在还没有文章、并且已经有用户时补示例数据，不会创建管理员。
+浏览器会打开 http://localhost:3000 。改 `content/` 或 `public/` 里的文件后会重新生成。
 
-- 前台：http://localhost:3000
-- 后台：http://localhost:3000/admin
+`npm run build` 只生成 `dist/`，不启动预览。
 
-本地演示账号只在用户表为空时创建一次：
+## 写一篇笔记
 
-- 用户名 `admin`
-- 密码 `changeme`
-- 显示名 `贴主`
+在 `content/posts/` 里新增一个 `.md` 文件：
 
-库里已经有用户之后，再改 `.env` 里的密码不会自动生效。先改 `ADMIN_PASSWORD`，再运行 `npm run passwd`。站名、副标题和关于页同理：`.env` 只决定空库的默认值，之后在后台的设置页修改。
+```markdown
+---
+title: 标题
+date: 2026-12-01
+category: 手记
+excerpt: 列表里显示的一段摘要。
+---
 
-`NODE_ENV=production` 时进程只监听 `127.0.0.1`，也不再自动打开浏览器。本机开发不要设这个变量。
+正文从这里开始。
+```
 
-## 页面
+`date` 写成 `YYYY-MM-DD`。分类名要和 `content/site.json` 里的 `categoryOrder` 对应；用了新分类时，把它加进这个数组，标签会按这个顺序排。站名和简介也在 `content/site.json`。关于页是 `content/about.md`。
 
-- 前台：首页、分类、搜索共用一套文章卡片；另有归档、文章页、关于页。页头右侧可以切换明暗主题，默认跟随系统。
-- 后台：概览、文章、评论、分类、设置。写文章时左边输入 Markdown，右边同步显示预览；窗口较窄时改为「撰写 / 预览」切换。
+## 发布
 
-## 空库里会有什么
-
-第一次启动会建表，并写入 3 个分类（手记、工程、后台）、3 篇已发布示例文，以及 1 条待审评论。示例评论在通过审核之前不会出现在文章页。
+把仓库导入 Vercel，框架选 Other，构建命令是 `npm run build`，输出目录是 `dist`。之后每次推送到 `main`，Vercel 会重新构建。仓库配置在 `vercel.json`。

@@ -21,7 +21,7 @@ const sanitizeOptions = {
 };
 
 /**
- * 把 Markdown 转成消毒后的 HTML。不允许 h1，文章标题由页面单独渲染。
+ * 把 Markdown 转成消毒后的 HTML。不允许 h1，标题由页面单独渲染。
  * @param {string} source Markdown 原文
  * @returns {string}
  */
