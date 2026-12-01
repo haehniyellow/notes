@@ -1,17 +1,32 @@
 {
   "name": "wantong",
-  "version": "1.0.0",
+  "description": "万通筋骨贴：用 Fumadocs 写成的个人笔记",
+  "version": "0.0.70",
   "private": true,
-  "description": "万通筋骨贴：用 Markdown 写成的个人笔记",
-  "engines": {
-    "node": ">=18"
-  },
   "scripts": {
-    "build": "node scripts/build.js",
-    "dev": "node scripts/dev.js"
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "marked": "^15.0.12",
-    "sanitize-html": "^2.17.0"
+    "cn": "^0.5.2",
+    "fumadocs-core": "16.19.8",
+    "fumadocs-mdx": "15.6.4",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.19.8",
+    "lucide-react": "^1.71.0",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.32",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }
